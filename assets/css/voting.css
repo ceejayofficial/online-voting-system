@@ -1,0 +1,38 @@
+
+/* Fixed (non-scrollable) header */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(6px);
+}
+
+/* Highlight selected card on hover/focus */
+.candidate-card {
+  transition: all .2s ease-in-out;
+}
+input[type="radio"]:checked + .candidate-card {
+  border-color:#2563eb;
+  background-color:#eff6ff;
+  transform: scale(1.02);
+}
+
+/* Disable state for a whole position after a vote */
+.position-locked .candidate-card {
+  background-color:#f3f4f6; /* gray-100 */
+  cursor:not-allowed;
+}
+.position-locked input[type="radio"] {
+  pointer-events:none;
+}
+
+/* Small visual vote badge */
+.badge {
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  border-radius:.5rem;
+  padding:.15rem .5rem;
+  font-weight:600;
+  font-size:.85rem;
+}

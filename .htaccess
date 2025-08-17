@@ -1,0 +1,12 @@
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Set base path to /online-voting/
+RewriteBase /online-voting/
+
+# If the requested file or directory does NOT exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Internally serve index.php but keep the wrong URL in the browser
+RewriteRule ^ index.php [L]
