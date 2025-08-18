@@ -27,7 +27,6 @@ $menus = [
     'reports'=>['label'=>'Reports', 'icon'=>'<path d="M4 6h16M4 12h16M4 18h16"/>']
 ];
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,21 +35,20 @@ $menus = [
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  body {
-    font-family: 'Inter', sans-serif;
-  }
-</style>
-
+<link rel="stylesheet" href="../assets/css/preload.css">
 </head>
 <body class="bg-white min-h-screen flex flex-col">
+
+<!-- Loader -->
+<div id="pageLoader">
+  <div class="spinner"></div>
+</div>
 
 <!-- Top Navbar -->
 <nav class="bg-indigo-600 text-white shadow fixed w-full z-20">
     <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
         <a href="./dashboard.php?page=main-content">
         <h1 class="text-base md:text-lg font-semibold">Hi, <?= htmlspecialchars($adminName) ?></h1>
-
         </a>
 
         <button id="menuBtn" class="p-2 bg-indigo-700 hover:bg-indigo-800 mx-2 md:mx-4">
@@ -89,8 +87,7 @@ $menus = [
         </svg>
         <span class="leading-tight"><?= $menu['label'] ?></span>
     </a>
-<?php endforeach; ?>
-
+    <?php endforeach; ?>
 </div>
 
 <?php include('logout.php'); ?>
@@ -105,8 +102,12 @@ closeBtn.addEventListener('click', ()=>{ menuOverlay.classList.add('hidden'); })
 
 function openLogoutModal() { document.getElementById('logoutModal').classList.remove('hidden'); }
 function closeLogoutModal() { document.getElementById('logoutModal').classList.add('hidden'); }
+
+// Loader hide after page load
+window.addEventListener("load", function() {
+    document.getElementById("pageLoader").style.display = "none";
+});
 </script>
 
 </body>
 </html>
-7

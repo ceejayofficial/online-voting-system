@@ -11,7 +11,7 @@ $flash = ['type'=>null,'msg'=>''];
 try {
     $dbName = $pdo->query("SELECT DATABASE()")->fetchColumn();
     $allTables = $pdo->query("SELECT table_name FROM information_schema.tables WHERE table_schema = '$dbName'")->fetchAll(PDO::FETCH_COLUMN);
-    $excludeTables = ['admin','candidates','voters','votes', 'branding'];
+    $excludeTables = ['admin','candidates','voters','votes', 'branding', 'voter_login_attempts', 'login_attempts'];
     $tables = array_filter($allTables, fn($t) => !in_array($t, $excludeTables));
 } catch (PDOException $e) {
     $tables = [];

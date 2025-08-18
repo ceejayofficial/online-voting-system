@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../db_connect_file.php';
 $flash = ['type'=>null,'msg'=>''];
 
 // Tables to exclude
-$excludeTables = ['admin','candidates','voters','votes','branding'];
+$excludeTables = ['admin','candidates','voters','votes','branding', 'voter_login_attempts', 'login_attempts'];
 
 // Pagination setup
 $limit = 4;
