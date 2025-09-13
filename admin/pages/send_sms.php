@@ -1,37 +1,65 @@
 <?php
+
+use Masterminds\HTML5;
+
 require_once __DIR__ . '/../../db_connect_file.php';
 session_start();
 
-// simple CSRF check
-if ($_POST['csrf'] !== $_SESSION['csrf']) {
+// ✅ CSRF check
+if (!isset($_POST['csrf']) || $_POST['csrf'] !== ($_SESSION['csrf'] ?? '')) {
     die("Invalid request");
 }
 
-// fetch all voters
-$stmt = $pdo->query("SELECT name, phone_number, identification_number, password FROM voters");
-$voters = $stmt->fetchAll(PDO::FETCH_ASSOC);
+// ✅ Database connection using ENV
+$db = new mysqli(
+    $_ENV['DB_HOST'] ?? 'localhost',
+    $_ENV['DB_USER'] ?? 'root',
+    $_ENV['DB_PASS'] ?? '',
+    $_ENV['DB_NAME'] ?? 'evoting'
+);
 
-// Example: Replace with your SMS API endpoint
-$apiUrl = "https://api.mnotify.com/api/sms/quick?key=";
-$apiKey = "N1Hhwg0BtFhh97B6Oc1oL02En";
+if ($db->connect_error) {
+    die("Database connection failed: " . $db->connect_error);
+}
 
+// ✅ Fetch all voters
+$stmt = $db->prepare("SELECT name, phone_number, identification_number, password FROM voters");
+$stmt->execute();
+$result = $stmt->get_result();
+$voters = $result->fetch_all(MYSQLI_ASSOC);
+$stmt->close();
+
+// ✅ SMS API credentials from ENV
+$apiUrl   = $_ENV['MNOTIFY_SMS_URL'];
+$apiKey   = $_ENV['MNOTIFY_SMS_KEY'] ;
+$senderId = $_ENV['MNOTIFY_SENDER_ID'] ;
 
 $success = 0;
-$failed = 0;
+$failed  = 0;
 
+// ✅ Send SMS to each voter
 foreach ($voters as $voter) {
-    $message = "Hi, {$voter['name']} use your {$voter['identification_number']} and {$voter['password']} to vote visit evotingonline.com";
+    $message = "Hi, {$voter['name']}, use your ID: {$voter['identification_number']} "
+             . "and Password: {$voter['password']} to vote at evotingonline.com";
 
-    // Example using cURL
+    // Payload as JSON
+    $payload = json_encode([
+        "recipient"   => [$voter['phone_number']],
+        "sender"      => $senderId,
+        "message"     => $message,
+        "is_schedule" => false
+    ]);
+
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $apiUrl);
-    curl_setopt($ch, CURLOPT_POST, 1);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
-        "api_key" => $apiKey,
-        "to" => $voter['phone_number'],
-        "message" => $message
-    ]));
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        "Content-Type: application/json",
+        "Authorization: Bearer {$apiKey}"
+    ]);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
     $response = curl_exec($ch);
     $httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
@@ -43,8 +71,12 @@ foreach ($voters as $voter) {
     }
 }
 
-// show summary
-echo "<h2>SMS Sending Report</h2>";
+// ✅ Report summary
+echo "<h2>📩 SMS Sending Report</h2>";
 echo "<p>✅ Sent: $success</p>";
 echo "<p>❌ Failed: $failed</p>";
+
+$db->close();
+
+?>
 

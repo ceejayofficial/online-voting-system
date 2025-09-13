@@ -34,7 +34,7 @@ $voters = $stmt->fetchAll();
     <!-- Search -->
     <div class="mb-4">
         <input type="text" id="searchInput" placeholder="Search voters..." 
-               class="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+               class="w-full border px-3 py-2  focus:outline-none focus:ring-2 focus:ring-blue-500">
     </div>
 
     <div class="overflow-x-auto">
@@ -59,9 +59,9 @@ $voters = $stmt->fetchAll();
                             <td class="px-4 py-2"><?= htmlspecialchars($voter['name']) ?></td>
                             <td class="px-4 py-2"><?= htmlspecialchars($voter['created_at']) ?></td>
                             <td class="px-4 py-2 space-x-2">
-                                <button class="bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700"
+                                <button class="bg-blue-600 text-white px-2 py-1  hover:bg-blue-700"
                                     onclick="openEditModal(<?= htmlspecialchars(json_encode($voter)) ?>)">Edit</button>
-                                <button class="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700"
+                                <button class="bg-red-600 text-white px-2 py-1  hover:bg-red-700"
                                     onclick="openDeleteModal(<?= $voter['id'] ?>)">Delete</button>
                             </td>
                         </tr>
@@ -77,13 +77,13 @@ $voters = $stmt->fetchAll();
     <div class="mt-4 flex justify-center">
         <nav class="inline-flex">
             <?php if ($page > 1): ?>
-                <a href="?page=<?= $page-1 ?>" class="px-3 py-1 border rounded-l bg-gray-200 hover:bg-gray-300">Prev</a>
+                <a href="?page=<?= $page-1 ?>" class="px-3 py-1 border  bg-gray-200 hover:bg-gray-300">Prev</a>
             <?php endif; ?>
             <?php for ($i = 1; $i <= $totalPages; $i++): ?>
                 <a href="?page=<?= $i ?>" class="px-3 py-1 border-t border-b <?= $i==$page?'bg-blue-600 text-white':'bg-gray-200 hover:bg-gray-300' ?>"><?= $i ?></a>
             <?php endfor; ?>
             <?php if ($page < $totalPages): ?>
-                <a href="?page=<?= $page+1 ?>" class="px-3 py-1 border rounded-r bg-gray-200 hover:bg-gray-300">Next</a>
+                <a href="?page=<?= $page+1 ?>" class="px-3 py-1 border  bg-gray-200 hover:bg-gray-300">Next</a>
             <?php endif; ?>
         </nav>
     </div>
@@ -94,14 +94,14 @@ $voters = $stmt->fetchAll();
 
 <!-- Delete Modal -->
 <div id="deleteModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-    <div class="bg-white rounded-lg shadow-lg p-6 w-80">
+    <div class="bg-white p-6 w-80">
         <h2 class="text-lg font-semibold mb-4">Confirm Delete</h2>
         <p class="text-gray-600 mb-6">Are you sure you want to delete this voter?</p>
         <div class="flex justify-end gap-3">
-            <button onclick="closeDeleteModal()" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 rounded">Cancel</button>
+            <button onclick="closeDeleteModal()" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 ">Cancel</button>
             <form id="deleteForm" method="post" action="delete_voter.php">
                 <input type="hidden" name="id" id="deleteVoterId">
-                <button type="submit" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded">Delete</button>
+                <button type="submit" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white ">Delete</button>
             </form>
         </div>
     </div>
@@ -121,7 +121,7 @@ searchInput.addEventListener('input', function() {
 function openEditModal(voter) {
     const modalHtml = `
     <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50" id="editModal${voter.id}">
-        <div class="bg-white rounded shadow-lg w-96 p-6">
+        <div class="bg-white w-96 p-6">
             <h3 class="text-xl font-bold mb-4">Edit Voter</h3>
             <form method="post" action="update_voter.php">
                 <input type="hidden" name="id" value="${voter.id}">
@@ -138,8 +138,8 @@ function openEditModal(voter) {
                     <input type="text" name="name" value="${voter.name}" class="w-full border px-2 py-1" required>
                 </div>
                 <div class="flex justify-end mt-4 space-x-2">
-                    <button type="submit" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">Save</button>
-                    <button type="button" class="bg-gray-400 text-white px-3 py-1 rounded hover:bg-gray-500" onclick="closeModal(${voter.id})">Cancel</button>
+                    <button type="submit" class="bg-blue-600 text-white px-3 py-1  hover:bg-blue-700">Save</button>
+                    <button type="button" class="bg-gray-400 text-white px-3 py-1  hover:bg-gray-500" onclick="closeModal(${voter.id})">Cancel</button>
                 </div>
             </form>
         </div>

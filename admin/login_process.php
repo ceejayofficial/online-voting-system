@@ -65,11 +65,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // Username validation (letters only)
     if (!preg_match('/^[a-zA-Z]+$/', $username)) {
-        $error = "Username must only contain letters (a-z, A-Z).";
+        $error = "username must only contain letters ";
     }
     // Password validation (>=12 chars, upper, lower, number, special)
     elseif (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{12,}$/', $password)) {
-        $error = "Password must be at least 12 characters long and include upper, lower, number, and special character.";
+        $error = "password must be at least 12 characters long and include upper, lower, number, and special character.";
     } else {
         // Fetch admin by username
         $stmt = $pdo->prepare("SELECT * FROM admin WHERE username = ?");

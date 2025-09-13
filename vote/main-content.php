@@ -1,6 +1,26 @@
 <?php
 require_once __DIR__ . '/has_voted.php';
 ?>
+<?php
+require_once __DIR__ . '/../db_connect_file.php'; // your DB connection
+
+// Fetch election end time
+$stmt = $pdo->query("SELECT end_time FROM election_settings ORDER BY id DESC LIMIT 1");
+$election = $stmt->fetch(PDO::FETCH_ASSOC);
+
+$electionEnded = false;
+$remainingTime = null;
+
+if ($election) {
+    $endTime = strtotime($election['end_time']);
+    $now = time();
+    if ($now >= $endTime) {
+        $electionEnded = true;
+    } else {
+        $remainingTime = $endTime - $now;
+    }
+}
+?>
 
 <main class="max-w-6xl mx-auto px-4 py-6">
 <?php if($flash['type']): ?>

@@ -1,6 +1,6 @@
 
   <!-- Navbar -->
-  <header class="bg-white shadow-md fixed w-full z-20 top-0 left-0">
+  <header class="bg-white border-2 fixed w-full z-20 top-0 left-0">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
       <h1 class="text-2xl font-bold text-indigo-600">eVote System</h1>
 

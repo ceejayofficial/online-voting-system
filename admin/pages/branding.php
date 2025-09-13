@@ -130,19 +130,26 @@ unset($_SESSION['flash']);
 
 
 <?php if ($flash['type']): ?>
-<div class="max-w-5xl mx-auto mb-6 text-sm px-4 py-3 rounded border mt-20
+<div class="max-w-5xl mx-auto mb-6 text-sm px-4 py-3  border mt-20
      <?= $flash['type']==='success'?'border-green-300 text-green-700 bg-green-50':'border-red-300 text-red-700 bg-red-50'; ?>">
     <?= htmlspecialchars($flash['msg']) ?>
 </div>
 <?php endif; ?>
 
-<div class="max-w-5xl mx-auto bg-white rounded shadow p-6 ">
-  <div class="flex items-center justify-between mb-6">
-    <h1 class="text-2xl font-bold">Branding</h1>
-    <button onclick="openCreateModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded">
+<div class="max-w-5xl mx-auto bg-white  shadow p-6 ">
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold">Branding</h1>
+  <?php if ($total < 1): ?>
+    <button onclick="openCreateModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white">
       + Add Branding
     </button>
-  </div>
+  <?php else: ?>
+    <button disabled class="px-4 py-2 bg-gray-400 text-white cursor-not-allowed">
+      + Add Branding
+    </button>
+  <?php endif; ?>
+</div>
+
 
   <!-- Cards Grid -->
   <?php if (empty($rows)): ?>
@@ -150,12 +157,12 @@ unset($_SESSION['flash']);
   <?php else: ?>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       <?php foreach ($rows as $r): ?>
-        <div class=" rounded-lg p-4 bg-white shadow-sm flex flex-col">
+        <div class="  p-4 bg-white shadow-sm flex flex-col">
           <div class="flex items-center gap-3 mb-3">
             <?php if (!empty($r['logo'])): ?>
-              <img src="data:image/png;base64,<?= base64_encode($r['logo']) ?>" alt="Logo" class="h-12 w-12 rounded object-cover border">
+              <img src="data:image/png;base64,<?= base64_encode($r['logo']) ?>" alt="Logo" class="h-12 w-12  object-cover border">
             <?php else: ?>
-              <div class="h-12 w-12 rounded bg-gray-200 flex items-center justify-center text-gray-500 border">
+              <div class="h-12 w-12  bg-gray-200 flex items-center justify-center text-gray-500 border">
                 N/A
               </div>
             <?php endif; ?>
@@ -167,13 +174,13 @@ unset($_SESSION['flash']);
 
           <div class="mt-auto flex items-center gap-2">
             <button
-              class="px-3 py-1.5 text-sm bg-indigo-600 hover:bg-indigo-700 text-white rounded"
+              class="px-3 py-1.5 text-sm bg-indigo-600 hover:bg-indigo-700 text-white "
               onclick="openEditModal(<?= (int)$r['id'] ?>, '<?= htmlspecialchars($r['org_name'], ENT_QUOTES) ?>')">
               Edit
             </button>
 
             <button
-              class="px-3 py-1.5 text-sm bg-red-500 hover:bg-red-600 text-white rounded"
+              class="px-3 py-1.5 text-sm bg-red-500 hover:bg-red-600 text-white "
               onclick="openDeleteModal(<?= (int)$r['id'] ?>, '<?= htmlspecialchars($r['org_name'], ENT_QUOTES) ?>')">
               Delete
             </button>
@@ -190,7 +197,7 @@ unset($_SESSION['flash']);
           for ($i=1;$i<=$pages;$i++):
         ?>
           <a href="?page=<?= $i ?>"
-             class="px-3 py-1.5 border rounded text-sm <?= $i===$page ? 'bg-indigo-600 text-white' : 'bg-white hover:bg-gray-100' ?>">
+             class="px-3 py-1.5 border  text-sm <?= $i===$page ? 'bg-indigo-600 text-white' : 'bg-white hover:bg-gray-100' ?>">
             <?= $i ?>
           </a>
         <?php endfor; ?>
@@ -201,7 +208,7 @@ unset($_SESSION['flash']);
 
 <!-- CREATE / EDIT MODAL -->
 <div id="brandingModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-  <div class="bg-white rounded-lg shadow-lg p-6 w-[92%] max-w-md">
+  <div class="bg-white  shadow-lg p-6 w-[92%] max-w-md">
     <h2 id="brandingModalTitle" class="text-lg font-semibold mb-4">Add Branding</h2>
 
     <form id="brandingForm" method="post" enctype="multipart/form-data" class="space-y-4">
@@ -213,7 +220,7 @@ unset($_SESSION['flash']);
         <label class="block text-sm font-medium mb-1">Organisation Name</label>
         <input type="text" name="org_name" id="brandingOrgName" required
                placeholder="Enter organisation name"
-               class="w-full border px-3 py-2 rounded">
+               class="w-full border px-3 py-2 ">
       </div>
 
       <div>
@@ -221,15 +228,15 @@ unset($_SESSION['flash']);
         <input type="file" name="logo" id="brandingLogo" accept=".jpg,.jpeg,.png" class="w-full">
         <div id="currentLogoWrap" class="mt-3 hidden">
           <span class="block text-xs text-gray-500 mb-1">Current Logo:</span>
-          <img id="currentLogoImg" src="#" class="h-16 border rounded object-cover" alt="">
+          <img id="currentLogoImg" src="#" class="h-16 border  object-cover" alt="">
         </div>
       </div>
 
       <div class="flex justify-end gap-3 pt-2">
-        <button type="button" onclick="closeBrandingModal()" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 rounded">
+        <button type="button" onclick="closeBrandingModal()" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 ">
           Cancel
         </button>
-        <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded">
+        <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white ">
           Save
         </button>
       </div>
@@ -239,7 +246,7 @@ unset($_SESSION['flash']);
 
 <!-- DELETE CONFIRM MODAL -->
 <div id="deleteModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-  <div class="bg-white rounded-lg shadow-lg p-6 w-80">
+  <div class="bg-white  shadow-lg p-6 w-80">
     <h2 class="text-lg font-semibold mb-4">Confirm Delete</h2>
     <p class="text-gray-600 mb-6">Are you sure you want to delete <span id="deleteName" class="font-semibold"></span>?</p>
     <form method="post" class="flex justify-end gap-3">
@@ -247,10 +254,10 @@ unset($_SESSION['flash']);
       <input type="hidden" name="action" value="delete">
       <input type="hidden" name="id" id="deleteId" value="0">
 
-      <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 rounded">
+      <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 ">
         Cancel
       </button>
-      <button type="submit" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded">
+      <button type="submit" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white ">
         Delete
       </button>
     </form>
@@ -277,8 +284,6 @@ function openEditModal(id, orgName) {
   document.getElementById('brandingOrgName').value = orgName;
   document.getElementById('brandingLogo').value = '';
 
-  // We don't fetch logo again; show placeholder "Current Logo" only if visible in card is obvious.
-  // If you want to show current logo inside modal, you can pass a base64 url as a param too.
   document.getElementById('currentLogoWrap').classList.add('hidden');
 
   document.getElementById('brandingModal').classList.remove('hidden');

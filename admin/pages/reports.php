@@ -110,7 +110,7 @@ $electionPeriod = $prevYear . "/" . $currentYear;
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M6 7V4a1 1 0 011-1h10a1 1 0 011 1v3h1a3 3 0 013 3v5a1 1 0 01-1 1h-2v3a1 1 0 01-1 1H7a1 1 0 01-1-1v-3H4a1 1 0 01-1-1v-5a3 3 0 013-3h1zm2-2h8v2H8V5zm8 12H8v2h8v-2zm3-6a1 1 0 100 2 1 1 0 000-2zM6 10a1 1 0 000 2h12a1 1 0 100-2H6z" />
                 </svg>
-                
+
             </button>
 
 

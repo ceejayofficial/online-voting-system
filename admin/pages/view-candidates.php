@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../admin-session-auth.php';
 require_once __DIR__ . '/../../db_connect_file.php';
 
-$excludeTables = ['admin', 'candidates', 'voters', 'votes', 'branding', 'voter_login_attempts', 'login_attempts'];
+$excludeTables = ['admin', 'candidates', 'voters', 'votes', 'branding', 'voter_login_attempts', 'login_attempts', 'election_settings'];
 $limit = 10; // records per page
 
 try {
@@ -47,6 +47,7 @@ function ejson($arr)
     return htmlspecialchars(json_encode($arr, JSON_UNESCAPED_SLASHES), ENT_QUOTES, 'UTF-8');
 }
 ?>
+
 
 
 <!DOCTYPE html>

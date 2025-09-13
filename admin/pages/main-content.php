@@ -54,15 +54,15 @@ try {
 
     <!-- Stats Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
-        <div class="bg-white border border-gray-200 shadow rounded-lg p-8 flex flex-col items-center justify-center min-h-[160px]">
+        <div class="bg-white border border-gray-200 shadow  p-8 flex flex-col items-center justify-center min-h-[160px]">
             <h3 class="text-lg font-semibold"> Voters</h3>
             <p class="text-3xl md:text-4xl font-bold text-blue-500 mt-3"><?= $totalVoters ?></p>
         </div>
-        <div class="bg-white border border-gray-200 shadow rounded-lg p-8 flex flex-col items-center justify-center min-h-[160px]">
+        <div class="bg-white border border-gray-200 shadow  p-8 flex flex-col items-center justify-center min-h-[160px]">
             <h3 class="text-lg font-semibold"> Votes</h3>
             <p class="text-3xl md:text-4xl font-bold text-yellow-500 mt-3"><?= $totalVotes ?></p>
         </div>
-        <div class="bg-white border border-gray-200 shadow rounded-lg p-8 flex flex-col items-center justify-center min-h-[160px]">
+        <div class="bg-white border border-gray-200 shadow p-8 flex flex-col items-center justify-center min-h-[160px]">
             <h3 class="text-lg font-semibold">Voted For</h3>
             <p class="text-3xl md:text-4xl font-bold text-indigo-500 mt-3"><?= count($candidateLabels) ?></p>
         </div>
@@ -70,12 +70,12 @@ try {
 
     <!-- Charts -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="bg-white border border-gray-200 shadow rounded-lg p-4 flex flex-col items-center justify-center">
+        <div class="bg-white border border-gray-200 shadow  p-4 flex flex-col items-center justify-center">
             <h3 class="text-base font-medium mb-2 text-center">Votes per Candidate</h3>
             <canvas id="votesCandidateChart" class="w-full" style="max-height:200px;"></canvas>
         </div>
 
-        <div class="bg-white border border-gray-200 shadow rounded-lg p-4 flex flex-col items-center justify-center">
+        <div class="bg-white border border-gray-200 shadow  p-4 flex flex-col items-center justify-center">
             <h3 class="text-base font-medium mb-2 text-center">Total Votes Distribution</h3>
             <canvas id="totalVotesChart" class="w-full" style="max-height:200px;"></canvas>
         </div>
@@ -84,7 +84,7 @@ try {
 <!-- Positions / Candidates per Table Cards -->
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
     <?php foreach($positionsData as $position => $count): ?>
-    <div class="bg-white border border-gray-200 shadow rounded-lg p-8 flex flex-col items-center justify-center min-h-[160px]">
+    <div class="bg-white border border-gray-200 shadow  p-8 flex flex-col items-center justify-center min-h-[160px]">
         <h3 class="text-lg font-semibold"><?= ucfirst($position) ?></h3>
         <p class="text-3xl md:text-4xl font-bold text-purple-500 mt-3"><?= $count ?></p>
     </div>

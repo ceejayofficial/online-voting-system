@@ -110,19 +110,19 @@ $totalVoters = $stmt->fetch(PDO::FETCH_ASSOC)['total'];
 
     <!-- SMS Confirm Modal -->
     <div id="smsModal" class="fixed inset-0 z-[9999] bg-black bg-opacity-50 hidden flex items-center justify-center">
-        <div class="bg-white rounded-lg shadow-lg p-6 w-80">
+        <div class="bg-white  shadow-lg p-6 w-80">
             <h2 class="text-lg font-semibold mb-4">Confirm SMS Sending</h2>
             <p class="text-gray-600 mb-6">
                 Are you sure you want to send Logins to
                 <strong><?php echo $totalVoters; ?></strong> voters?
             </p>
             <div class="flex justify-end gap-3">
-                <button onclick="closeSmsModal()" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 rounded">Cancel</button>
+                <button onclick="closeSmsModal()" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 ">Cancel</button>
                 <form id="smsForm" action="./dashboard.php?page=send_sms.php" method="post">
                     <input type="hidden" name="csrf" value="<?php echo htmlspecialchars($_SESSION['csrf']); ?>">
                     <button
                         type="submit"
-                        class="px-4 py-2 bg-blue-600 text-white rounded <?php echo ($totalVoters > 0) ? 'hover:bg-blue-700' : 'opacity-50 cursor-not-allowed'; ?>"
+                        class="px-4 py-2 bg-blue-600 text-white  <?php echo ($totalVoters > 0) ? 'hover:bg-blue-700' : 'opacity-50 cursor-not-allowed'; ?>"
                         <?php echo ($totalVoters == 0) ? 'disabled' : ''; ?>>
                         Yes, Send
                     </button>

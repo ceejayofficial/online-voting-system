@@ -90,7 +90,7 @@ exit;
 ----------------------------------------------------- */
 $candidatesByTable = [];
 try {
-    $excludedTables = ['voters','votes','admin','candidates','branding', 'voter_login_attempts', 'login_attempts']; // your exclusions
+    $excludedTables = ['voters','votes','admin','candidates','branding', 'voter_login_attempts', 'login_attempts', 'election_settings']; // your exclusions
     $dbName = $pdo->query("SELECT DATABASE()")->fetchColumn();
     $tables = $pdo->query("
         SELECT table_name 
